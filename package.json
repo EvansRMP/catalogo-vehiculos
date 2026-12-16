@@ -1,0 +1,12 @@
+{
+  "name": "catalogo-vehiculos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fotos": "node herramientas/fotos.mjs",
+    "ver": "python3 -m http.server 8765"
+  },
+  "devDependencies": {
+    "sharp": "0.33.5"
+  }
+}
