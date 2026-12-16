@@ -22,6 +22,7 @@ Sitio estático (HTML + JS, sin servidor) con el catálogo de vehículos usados 
   npm run fotos -- ~/Downloads/carros
   ```
   Ajustes por vehículo (foto de portada, fotos movidas entre carpetas) están en `AJUSTES` dentro de `herramientas/fotos.mjs`.
+- **Agregar una opinión de cliente**: solo opiniones reales y con permiso del cliente, en `testimonios` dentro de `datos.js` (la foto de la entrega va en `entregas/`). Mientras esté vacío, la página invita a dejar opiniones por WhatsApp.
 - **Ver en local**: `npm run ver` y abrir http://localhost:8765
 - **Enlace directo a un carro**: `https://<sitio>/#PLACA` abre su ficha (sirve para mandarlo por WhatsApp).
 

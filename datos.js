@@ -6,24 +6,29 @@
 // ─────────────────────────────────────────────────────────────
 window.CATALOGO = {
   asesora: {
-    ejemplo: true, // ← poner en false cuando los datos de contacto sean reales
-    nombre: 'Nombre Apellido',
-    cargo: 'Asesora comercial de vehículos usados multimarca',
-    ciudad: '',
-    telefono: '+57 300 000 0000',   // como se muestra en pantalla
-    whatsapp: '573000000000',        // solo dígitos, con 57 adelante
-    correo: '',
+    ejemplo: false, // ← true muestra un aviso de "datos de ejemplo"
+    nombre: 'Lina Marcela Escobar Martínez',
+    cargo: 'Asesora comercial · Usados Almotores',
+    ciudad: 'Cali',
+    telefono: '310 259 8509',        // como se muestra en pantalla
+    whatsapp: '573102598509',        // solo dígitos, con 57 adelante
+    correo: 'lmescobarm@icloud.com',
     instagram: '',                   // usuario sin @
     horario: '',
-    direccion: '',
+    direccion: 'Av. Cañasgordas #127, barrio Pance, Cali, Valle del Cauca',
     foto: '',                        // ruta a su foto, p. ej. 'asesora.jpg'
   },
+
+  // Opiniones REALES de clientes (con su permiso). Mientras esté vacío, la página
+  // muestra una invitación para que los clientes dejen su opinión por WhatsApp.
+  // Formato: { nombre: 'Carolina R.', carro: 'Kia Sonet 2025', fecha: 'Dic 2026', texto: '...', foto: 'entregas/carolina.jpg' }
+  testimonios: [],
 
   vehiculos: [
     { id: 'NSM192', marca: 'Kia', modelo: 'Sonet Zenith', tipo: 'SUV', color: 'Blanco', anio: 2025, km: 21800, precio: 87000000, transmision: 'Automática', combustible: 'Gasolina', motor: '1.5', traccion: '4x2' },
     { id: 'GDK701', marca: 'Honda', modelo: 'HR-V', tipo: 'SUV', color: 'Rojo' },
     { id: 'PTS692', marca: 'Kia', modelo: 'Sportage', tipo: 'SUV', color: 'Gris' },
-    { id: 'PTQ859', marca: 'Kia', modelo: '', tipo: 'SUV', color: 'Gris' },
+    { id: 'PTQ859', marca: 'Kia', modelo: 'EV5 Wind', tipo: 'SUV', color: 'Gris', anio: 2025, km: 80, transmision: 'Automática', combustible: 'Eléctrico' },
     { id: 'NXT067', marca: 'Renault', modelo: 'Kardian', tipo: 'SUV', color: 'Gris' },
     { id: 'NXU351', marca: 'Toyota', modelo: 'Corolla Cross', tipo: 'SUV', color: 'Blanco' },
     { id: 'QRT220', marca: 'Volkswagen', modelo: 'Jetta', tipo: 'Sedán', color: 'Gris' },
@@ -31,16 +36,16 @@ window.CATALOGO = {
     { id: 'LSV945', marca: 'Kia', modelo: 'Sportage', tipo: 'SUV', color: 'Plata' },
     { id: 'FJO567', marca: 'Kia', modelo: 'Sportage', tipo: 'SUV', color: 'Blanco' },
     { id: 'NXS987', marca: 'Kia', modelo: 'Seltos', tipo: 'SUV', color: 'Gris' },
-    { id: 'LLU766', marca: 'Kia', modelo: 'Seltos', tipo: 'SUV', color: 'Gris' },
+    { id: 'LLU766', marca: 'Kia', modelo: 'Seltos Zenith', tipo: 'SUV', color: 'Gris', anio: 2023, transmision: 'Automática', combustible: 'Gasolina' },
     { id: 'LKW002', marca: 'Kia', modelo: 'Seltos', tipo: 'SUV', color: 'Gris' },
     { id: 'LSW175', marca: 'Kia', modelo: 'Seltos', tipo: 'SUV', color: 'Plata' },
-    { id: 'LFK110', marca: 'Kia', modelo: 'Sonet', tipo: 'SUV', color: 'Blanco' },
+    { id: 'LFK110', marca: 'Kia', modelo: 'Sonet Vibrant', tipo: 'SUV', color: 'Blanco', anio: 2023, transmision: 'Mecánica', combustible: 'Gasolina' },
     { id: 'NMP043', marca: 'Hyundai', modelo: 'Tucson', tipo: 'SUV', color: 'Plata' },
-    { id: 'GYP245', marca: 'Volkswagen', modelo: 'T-Cross', tipo: 'SUV', color: 'Gris' },
+    { id: 'GYP245', marca: 'Volkswagen', modelo: 'T-Cross', tipo: 'SUV', color: 'Gris', anio: 2020, km: 64000, transmision: 'Automática', combustible: 'Gasolina' },
     { id: 'GYQ554', marca: 'Chevrolet', modelo: 'Tracker', tipo: 'SUV', color: 'Plata' },
     { id: 'KQK922', marca: 'Kia', modelo: 'Stonic', tipo: 'SUV', color: 'Plata' },
     { id: 'IYY168', marca: 'Kia', modelo: 'Stonic', tipo: 'SUV', color: 'Blanco' },
-    { id: 'NXU909', marca: 'Kia', modelo: 'K3', tipo: 'Sedán', color: 'Plata' },
+    { id: 'NXU909', marca: 'Kia', modelo: 'K3 Cross GT Line', tipo: 'Hatchback', color: 'Plata', anio: 2025, km: 26000, transmision: 'Automática', combustible: 'Gasolina' },
     { id: 'NXS971', marca: 'Kia', modelo: 'K3 Cross', tipo: 'Hatchback', color: 'Gris' },
     { id: 'LKX127', marca: 'Mazda', modelo: 'Mazda 3', tipo: 'Hatchback', color: 'Rojo' },
     { id: 'NMR082', marca: 'Kia', modelo: 'Rio', tipo: 'Hatchback', color: 'Blanco' },
