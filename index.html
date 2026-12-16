@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Catálogo de vehículos · Lina Marcela Escobar">
 <meta property="og:description" content="Vehículos usados multimarca en Cali. Mira las fotos y escríbeme por WhatsApp.">
-<meta property="og:image" content="https://linamarcelaescobar.online/og.jpg">
+<meta property="og:image" content="https://linamarcelaescobar.online/og.jpg?v=2">
 <meta property="og:url" content="https://linamarcelaescobar.online/">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +70,7 @@ header .btn{min-height:40px;padding:0 14px}
 .facts b{display:block;font:800 34px/1 Archivo,sans-serif;font-stretch:115%}
 .facts span{color:var(--soft);font-size:14px}
 .shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
-.shot img{width:100%;height:100%;object-fit:cover}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .shot figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;color:#fff}
 .shot figcaption button{border:0;border-radius:14px;padding:12px 16px;background:rgba(15,16,18,.72);backdrop-filter:blur(8px);color:#fff;text-align:left;font-size:14px}
 .shot figcaption button b{display:block;font:800 18px/1.15 Archivo,sans-serif;font-stretch:115%}
@@ -248,8 +248,8 @@ dialog::backdrop{background:rgba(8,9,10,.62);backdrop-filter:blur(4px)}
         <div class="facts" id="facts"></div>
       </div>
       <figure class="shot" style="margin:0">
-        <img id="heroImg" src="fotos/GDK701/01.webp" alt="Vehículo destacado del catálogo" fetchpriority="high">
-        <figcaption><button id="heroBtn" type="button"><small>Destacado</small><b id="heroName">Honda HR-V</b></button></figcaption>
+        <img id="heroImg" src="fotos/PTS692/01.webp" alt="Vehículo destacado del catálogo" fetchpriority="high">
+        <figcaption><button id="heroBtn" type="button"><small>Destacado</small><b id="heroName">Kia Sportage Híbrida</b></button></figcaption>
       </figure>
     </div>
   </section>
@@ -425,8 +425,9 @@ const tipos = [...new Set(V.map(v => v.tipo).filter(Boolean))].sort();
 const disponibles = V.filter(v => !v.vendido).length;
 $('facts').innerHTML = [[disponibles, 'vehículos disponibles'], [marcas.length, 'marcas'], [V.reduce((s, v) => s + v.fotos.length, 0), 'fotos reales']]
   .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
-const destacado = V.find(v => v.id === 'GDK701') || V[0];
+const destacado = V.find(v => v.id === window.CATALOGO.destacado) || V[0];
 $('heroName').textContent = titulo(destacado);
+{ const f = destacado.fotos[(window.CATALOGO.destacadoFoto || 1) - 1] || destacado.fotos[0]; if (f && !$('heroImg').src.endsWith(f + '.webp')) $('heroImg').src = f + '.webp'; $('heroImg').alt = titulo(destacado); }
 $('heroBtn').onclick = () => abrir(destacado.id);
 
 /* filtros */

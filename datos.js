@@ -19,6 +19,10 @@ window.CATALOGO = {
     foto: 'asesora.webp',            // foto de perfil (cuadrada)
   },
 
+  // Vehículo que aparece en grande al inicio (su referencia) y cuál de sus fotos usar (1 = la primera).
+  destacado: 'PTS692',
+  destacadoFoto: 1,
+
   // Opiniones REALES de clientes (con su permiso). Mientras esté vacío, la página
   // muestra una invitación para que los clientes dejen su opinión por WhatsApp.
   // Formato: { nombre: 'Carolina R.', carro: 'Kia Sonet 2025', fecha: 'Dic 2026', texto: '...', foto: 'entregas/carolina.jpg' }
@@ -27,7 +31,7 @@ window.CATALOGO = {
   vehiculos: [
     { id: 'NSM192', marca: 'Kia', modelo: 'Sonet Zenith', tipo: 'SUV', color: 'Blanco', anio: 2025, km: 21800, precio: 87000000, transmision: 'Automática', combustible: 'Gasolina', motor: '1.5', traccion: '4x2' },
     { id: 'GDK701', marca: 'Honda', modelo: 'HR-V', tipo: 'SUV', color: 'Rojo' },
-    { id: 'PTS692', marca: 'Kia', modelo: 'Sportage', tipo: 'SUV', color: 'Gris' },
+    { id: 'PTS692', marca: 'Kia', modelo: 'Sportage Híbrida', tipo: 'SUV', color: 'Gris', combustible: 'Híbrido' },
     { id: 'PTQ859', marca: 'Kia', modelo: 'EV5 Wind', tipo: 'SUV', color: 'Gris', anio: 2025, km: 80, transmision: 'Automática', combustible: 'Eléctrico' },
     { id: 'NXT067', marca: 'Renault', modelo: 'Kardian', tipo: 'SUV', color: 'Gris' },
     { id: 'NXU351', marca: 'Toyota', modelo: 'Corolla Cross', tipo: 'SUV', color: 'Blanco' },

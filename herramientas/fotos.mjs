@@ -73,8 +73,17 @@ for (const id of ids) {
 }
 
 // Imagen para la vista previa al compartir el enlace (WhatsApp, redes)
-await sharp(path.join(SRC, 'GDK701/181386cd-fad5-4fbc-ad98-d6dbccb68aab.jpg')).rotate()
-  .resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82 }).toFile(path.join(ROOT, 'og.jpg'));
+{ // Tarjeta de vista previa: fondo oscuro, texto a la izquierda y la foto del destacado a la derecha
+  const foto = await sharp(path.join(SRC, 'PTS692/IMG_9928.JPEG')).rotate().resize(520, 630, { fit: 'cover', position: 'centre' }).toBuffer();
+  const texto = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="630" fill="#131417"/><rect x="64" y="150" width="64" height="8" fill="#d7192a"/>
+    <text x="64" y="240" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="58" fill="#ffffff">Catálogo de</text>
+    <text x="64" y="308" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="58" fill="#ffffff">vehículos</text>
+    <text x="64" y="380" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#c9ccd1">Lina Marcela Escobar</text>
+    <text x="64" y="420" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#a3a7ae">Asesora comercial · Usados Almotores · Cali</text>
+    <text x="64" y="520" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="24" fill="#1fa855">Fotos, fichas y contacto por WhatsApp</text></svg>`);
+  await sharp(texto).composite([{ input: foto, left: 680, top: 0 }]).jpeg({ quality: 84 }).toFile(path.join(ROOT, 'og.jpg'));
+}
 
 fs.writeFileSync(path.join(ROOT, 'fotos.js'), '// Generado por herramientas/fotos.mjs — no editar a mano\nwindow.FOTOS = ' + JSON.stringify(indice, null, 1) + ';\n');
 console.log('Listo:', Object.keys(indice).length, 'vehículos');
