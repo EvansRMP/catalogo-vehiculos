@@ -16,7 +16,7 @@ window.CATALOGO = {
     instagram: '',                   // usuario sin @
     horario: '',
     direccion: 'Av. Cañasgordas #127, barrio Pance, Cali, Valle del Cauca',
-    foto: '',                        // ruta a su foto, p. ej. 'asesora.jpg'
+    foto: 'asesora.webp',            // foto de perfil (cuadrada)
   },
 
   // Opiniones REALES de clientes (con su permiso). Mientras esté vacío, la página
