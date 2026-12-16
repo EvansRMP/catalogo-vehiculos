@@ -27,3 +27,5 @@ Sitio estático (HTML + JS, sin servidor) con el catálogo de vehículos usados 
 - **Enlace directo a un carro**: `https://<sitio>/#PLACA` abre su ficha (sirve para mandarlo por WhatsApp).
 
 Publicar = `git commit` + `git push` a `main`; GitHub Pages se actualiza en 1–2 minutos.
+
+Dominio: **https://linamarcelaescobar.online** (Namecheap → Advanced DNS: 4 registros A `@` a 185.199.108–111.153 y CNAME `www` → `evansrmp.github.io.`). El archivo `CNAME` le dice a GitHub Pages qué dominio servir.
